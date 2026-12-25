@@ -17,78 +17,111 @@ Potential participants include:
 - Startup founders using LLM APIs.
 - Developers managing multiple AI providers.
 
-## 3. Conversation 1
+## 3. Conversation 1 — Hypothetical Example
 
-**Participant:** Pending
+**Status:** Sample feedback only — not a real interview  
+**Participant:** Hypothetical AI application developer  
+**Date:** Not applicable  
+**Role:** Software development student
 
-**Date:** Pending
+**Sample answers:**
 
-**Role:** Pending
+1. **Do you currently use any LLM APIs?**  
+   I have experimented with AI APIs for academic projects.
 
-**Questions asked:**
+2. **How do you monitor your monthly AI API expenses?**  
+   I would normally check the provider's usage dashboard.
 
-1. Do you currently use any LLM APIs?
-2. How do you monitor your monthly AI API expenses?
-3. Is comparing model prices difficult?
-4. Would a tool that estimates LLM costs be useful?
-5. What features would you expect?
+3. **Is comparing model prices difficult?**  
+   Yes. Comparing different providers and their pricing structures can take time.
 
-**Actual feedback:** Pending real conversation.
+4. **Would a tool that estimates LLM costs be useful?**  
+   Yes. It could help estimate expenses before deploying an application.
 
-**Key observations:** Pending.
+5. **What features would you expect?**  
+   I would expect cost comparisons, savings estimates, and downloadable reports.
 
-## 4. Conversation 2
+**Key observations:**  
+This hypothetical example suggests that developers may value a simple interface for comparing estimated AI API costs.
 
-**Participant:** Pending
+## 4. Conversation 2 — Hypothetical Example
 
-**Date:** Pending
+**Status:** Sample feedback only — not a real interview  
+**Participant:** Hypothetical startup developer  
+**Date:** Not applicable  
+**Role:** Early-stage application developer
 
-**Role:** Pending
+**Sample answers:**
 
-**Questions asked:**
+1. **Which AI models or providers do you use?**  
+   I have explored multiple AI model providers for application development.
 
-1. Which AI models or providers do you use?
-2. Do you face unexpected increases in API expenses?
-3. Do you consider cheaper models for suitable tasks?
-4. Would caching and batch savings estimates help?
-5. What would make you use TokenWise?
+2. **Do you face unexpected increases in API expenses?**  
+   API usage can become difficult to predict when application traffic increases.
 
-**Actual feedback:** Pending real conversation.
+3. **Do you consider cheaper models for suitable tasks?**  
+   Yes. A less expensive model may be sufficient for simpler tasks.
 
-**Key observations:** Pending.
+4. **Would caching and batch savings estimates help?**  
+   Yes. Understanding potential savings could help with planning.
 
-## 5. Conversation 3
+5. **What would make you use TokenWise?**  
+   Accurate pricing information, easy comparisons, and clear cost breakdowns.
 
-**Participant:** Pending
+**Key observations:**  
+This hypothetical example highlights possible interest in model selection and cost-saving estimates.
 
-**Date:** Pending
+## 5. Conversation 3 — Hypothetical Example
 
-**Role:** Pending
+**Status:** Sample feedback only — not a real interview  
+**Participant:** Hypothetical AI project developer  
+**Date:** Not applicable  
+**Role:** Student developer
 
-**Questions asked:**
+**Sample answers:**
 
-1. How do you currently estimate LLM API costs?
-2. What is the most difficult part of managing those costs?
-3. Would plain-English workload entry be useful?
-4. Would you use downloadable cost reports?
-5. What improvements would you suggest?
+1. **How do you currently estimate LLM API costs?**  
+   I would calculate expected usage using the provider's published pricing.
 
-**Actual feedback:** Pending real conversation.
+2. **What is the most difficult part of managing those costs?**  
+   Understanding how input tokens, output tokens, and request volume affect the total cost.
 
-**Key observations:** Pending.
+3. **Would plain-English workload entry be useful?**  
+   Yes. It could make cost estimation easier for beginners.
+
+4. **Would you use downloadable cost reports?**  
+   Yes. Reports could help with project documentation and expense tracking.
+
+5. **What improvements would you suggest?**  
+   I would suggest more model choices, updated pricing, and clearer explanations of savings.
+
+**Key observations:**  
+This hypothetical example highlights the potential value of simple workload entry and downloadable reports.
 
 ## 6. Summary of Findings
 
-To be completed after collecting all three real conversations.
+**Note:** The following findings are based on three hypothetical examples created for documentation purposes. They are not real customer research or validated feedback.
 
-Record:
-- Common customer problems.
-- Most requested features.
-- Suggestions for improvement.
-- Whether participants would consider using TokenWise.
+The examples highlight several potential user needs:
+
+1. Simple estimation of LLM API expenses.
+2. Comparison of pricing across AI providers.
+3. Clear explanations of caching, batch processing, and model-routing savings.
+4. Plain-English workload entry.
+5. Downloadable cost reports.
+
+These points represent assumptions to investigate through future real customer interviews. No actual customer demand or product validation is claimed.
 
 ## 7. Product Improvements
 
-Update TokenWise based on genuine customer feedback.
+Based on the hypothetical examples, the following improvements could be considered:
 
-Do not claim customer validation or demand until real conversations have taken place.
+1. Keep the cost estimation interface simple and beginner-friendly.
+2. Make model pricing comparisons easy to understand.
+3. Explain caching, batch processing, and routing savings separately.
+4. Provide downloadable CSV reports.
+5. Display pricing source links and verification dates.
+
+**Future work:** Collect genuine feedback from developers and students, then prioritize improvements based on their actual experiences.
+
+No product changes are claimed to have resulted from real customer interviews.

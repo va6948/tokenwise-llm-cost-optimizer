@@ -53,7 +53,6 @@ llm-cost-optimizer/
 │   └── layout.tsx
 │
 ├── public/
-├── .env.local
 ├── .gitignore
 ├── package.json
 └── README.md
