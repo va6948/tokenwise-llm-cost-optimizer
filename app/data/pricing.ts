@@ -43,7 +43,7 @@ export const modelPricing: ModelPricing[] = [
     batchDiscount: 50,
     batchSupported: true,
     source: "https://developers.openai.com/api/docs/pricing",
-    sourceChecked: "2026-12-24",
+    sourceChecked: "2026-12-25",
   },
   {
     provider: "OpenAI",
@@ -57,7 +57,7 @@ export const modelPricing: ModelPricing[] = [
     batchDiscount: 50,
     batchSupported: true,
     source: "https://developers.openai.com/api/docs/pricing",
-    sourceChecked: "2026-12-24",
+    sourceChecked: "2026-12-25",
   },
   {
     provider: "OpenAI",
@@ -71,7 +71,7 @@ export const modelPricing: ModelPricing[] = [
     batchDiscount: 50,
     batchSupported: true,
     source: "https://developers.openai.com/api/docs/pricing",
-    sourceChecked: "2026-12-24",
+    sourceChecked: "2026-12-25",
   },
   {
     provider: "OpenAI",
@@ -83,7 +83,7 @@ export const modelPricing: ModelPricing[] = [
     batchDiscount: 50,
     batchSupported: true,
     source: "https://developers.openai.com/api/docs/pricing",
-    sourceChecked: "2026-12-24",
+    sourceChecked: "2026-12-25",
   },
 
   // ANTHROPIC
@@ -99,7 +99,7 @@ export const modelPricing: ModelPricing[] = [
     batchDiscount: 50,
     batchSupported: true,
     source: "https://platform.claude.com/docs/en/about-claude/pricing",
-    sourceChecked: "2026-12-24",
+    sourceChecked: "2026-12-25",
   },
   {
     provider: "Anthropic",
@@ -113,7 +113,7 @@ export const modelPricing: ModelPricing[] = [
     batchDiscount: 50,
     batchSupported: true,
     source: "https://platform.claude.com/docs/en/about-claude/pricing",
-    sourceChecked: "2026-12-24",
+    sourceChecked: "2026-12-25",
   },
   {
     provider: "Anthropic",
@@ -127,7 +127,7 @@ export const modelPricing: ModelPricing[] = [
     batchDiscount: 50,
     batchSupported: true,
     source: "https://platform.claude.com/docs/en/about-claude/pricing",
-    sourceChecked: "2026-12-24",
+    sourceChecked: "2026-12-25",
   },
   {
     provider: "Anthropic",
@@ -141,7 +141,7 @@ export const modelPricing: ModelPricing[] = [
     batchDiscount: 50,
     batchSupported: true,
     source: "https://platform.claude.com/docs/en/about-claude/pricing",
-    sourceChecked: "2026-12-24",
+    sourceChecked: "2026-12-25",
     notes: "Starting input rate applies to prompts up to 100,000 tokens. Higher input rates apply above 100,000 tokens. Cache writes and cache reads have separate pricing.",
   },
 
@@ -157,7 +157,7 @@ export const modelPricing: ModelPricing[] = [
     batchSupported: true,
     batchAndCacheStack: true,
     source: "https://ai.google.dev/gemini-api/docs/pricing",
-    sourceChecked: "2026-12-24",
+    sourceChecked: "2026-12-25",
     notes: "Paid standard text pricing. Cached input savings are estimates; explicit context caching may also incur storage charges.",
   },
 
@@ -180,8 +180,10 @@ export const modelPricing: ModelPricing[] = [
     tier: "mid-tier",
     inputPrice: 0.15,
     outputPrice: 0.6,
+    batchDiscount: 50,
+    batchSupported: true,
     source: "https://docs.mistral.ai/inference/pricing",
-    sourceChecked: "2026-12-24",
+    sourceChecked: "2026-12-25",
   },
   {
     provider: "Mistral",
@@ -189,8 +191,10 @@ export const modelPricing: ModelPricing[] = [
     tier: "budget",
     inputPrice: 0.1,
     outputPrice: 0.1,
+    batchDiscount: 50,
+    batchSupported: true,
     source: "https://docs.mistral.ai/inference/pricing",
-    sourceChecked: "2026-12-24",
+    sourceChecked: "2026-12-25",
   },
 
   // DEEPSEEK
@@ -202,7 +206,7 @@ export const modelPricing: ModelPricing[] = [
     outputPrice: 3.96,
     cachedInputPrice: 0.044,
     source: "https://api-docs.deepseek.com/quick_start/pricing/",
-    sourceChecked: "2026-12-24",
+    sourceChecked: "2026-12-25",
     notes: "Peak-hour rates. Off-peak rates are 50% lower. Cache-hit savings are estimates; actual hits depend on matching persisted prompt prefixes.",
   },
   {
@@ -213,7 +217,7 @@ export const modelPricing: ModelPricing[] = [
     outputPrice: 1.2,
     cachedInputPrice: 0.006,
     source: "https://api-docs.deepseek.com/quick_start/pricing/",
-    sourceChecked: "2026-12-24",
+    sourceChecked: "2026-12-25",
     notes: "Peak-hour rates. Off-peak rates are 50% lower. Cache-hit savings are estimates; actual hits depend on matching persisted prompt prefixes.",
   },
 
@@ -229,7 +233,7 @@ export const modelPricing: ModelPricing[] = [
     batchSupported: true,
     batchAndCacheStack: false,
     source: "https://console.groq.com/docs/model/openai/gpt-oss-120b",
-    sourceChecked: "2026-12-24",
+    sourceChecked: "2026-12-25",
   },
   {
     provider: "Groq",
@@ -242,7 +246,7 @@ export const modelPricing: ModelPricing[] = [
     batchSupported: true,
     batchAndCacheStack: false,
     source: "https://console.groq.com/docs/model/openai/gpt-oss-20b",
-    sourceChecked: "2026-12-24",
+    sourceChecked: "2026-12-25",
   },
 ];
 

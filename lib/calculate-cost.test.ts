@@ -73,4 +73,29 @@ describe("calculateCost", () => {
   expect(result.cacheWriteCost).toBe(10);
   expect(result.optimizedCost).toBe(290);
 });
+it("applies combined batch and caching savings when stacking is supported", () => {
+  const result = calculateCost(
+    {
+      requests: 1000,
+      inputTokens: 1000,
+      outputTokens: 0,
+      repeatedPrefixShare: 100,
+      cacheHitRate: 100,
+      batch: 100,
+    },
+    {
+      inputPrice: 0.25,
+      outputPrice: 1.5,
+      cachedInputPrice: 0.025,
+      batchDiscount: 50,
+      batchSupported: true,
+      batchAndCacheStack: true,
+    }
+  );
+
+  expect(result.currentCost).toBeCloseTo(0.25);
+  expect(result.batchSavings).toBeCloseTo(0.0125);
+  expect(result.cachingSavings).toBeCloseTo(0.225);
+  expect(result.optimizedCost).toBeCloseTo(0.0125);
+});
 });

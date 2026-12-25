@@ -14,6 +14,7 @@ type CostPricing = {
   cacheWritePrice?: number;
   batchDiscount?: number;
   batchSupported?: boolean;
+  batchAndCacheStack?: boolean;
 };
 export function calculateCost(
   workload: CostWorkload,
@@ -65,28 +66,44 @@ export function calculateCost(
 
   const batchSupported = pricing.batchSupported === true;
 
-  const batchDiscount = batchSupported
-    ? (pricing.batchDiscount ?? 0) / 100
+const batchDiscount = batchSupported
+  ? Math.min(1, Math.max(0, (pricing.batchDiscount ?? 0) / 100))
+  : 0;
+
+const cacheDiscount =
+  pricing.inputPrice > 0
+    ? Math.max(
+        0,
+        (pricing.inputPrice -
+          (pricing.cachedInputPrice ?? pricing.inputPrice)) /
+          pricing.inputPrice
+      )
     : 0;
 
-  const batchSavings =
-    currentCost * batchShare * batchDiscount;
+const canStack = pricing.batchAndCacheStack === true;
 
-  const cachingSavings =
-    (requests *
-      inputTokens *
-      (1 - batchShare) *
-      cacheShare *
-      cacheHitRate *
-      (pricing.inputPrice -
-        (pricing.cachedInputPrice ?? pricing.inputPrice))) /
-    1_000_000;
+const eligibleInputCost =
+  inputCost * cacheShare * cacheHitRate;
 
-  const optimizedCost = Math.max(
+const cachingSavings = canStack
+  ? eligibleInputCost * cacheDiscount
+  : eligibleInputCost * (1 - batchShare) * cacheDiscount;
+
+const batchSavings = batchSupported
+  ? (canStack
+      ? currentCost - cachingSavings
+      : currentCost) *
+    batchShare *
+    batchDiscount
+  : 0;
+
+const optimizedCost = Math.max(
   0,
-  currentCost - cachingSavings - batchSavings + cacheWriteCost
+  currentCost -
+    cachingSavings -
+    batchSavings +
+    cacheWriteCost
 );
-
   return {
   currentCost,
   optimizedCost,
