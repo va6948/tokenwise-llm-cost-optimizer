@@ -23,6 +23,9 @@ export type ModelPricing = {
   longContextThreshold?: number;
   longContextInputPrice?: number;
   longContextOutputPrice?: number;
+  longContextCachedInputPrice?: number;
+  longContextCacheWritePrice5m?: number;
+  longContextCacheWritePrice1h?: number;
 
   source: string;
   sourceChecked: string;
@@ -80,6 +83,8 @@ export const modelPricing: ModelPricing[] = [
     inputPrice: 0.1,
     outputPrice: 0.5,
     cachedInputPrice: 0.01,
+    cacheWritePrice: 0.125,
+    cacheWritePrice12h: 0.25,
     batchDiscount: 50,
     batchSupported: true,
     source: "https://developers.openai.com/api/docs/pricing",
@@ -139,6 +144,12 @@ export const modelPricing: ModelPricing[] = [
     inputPrice: 0.1,
     outputPrice: 0.5,
     cachedInputPrice: 0.01,
+    longContextThreshold: 100000,
+    longContextInputPrice: 0.5,
+    longContextOutputPrice: 2.5,
+    longContextCachedInputPrice: 0.05,
+    longContextCacheWritePrice5m: 0.625,
+    longContextCacheWritePrice1h: 1,
     cacheWritePrice5m: 0.125,
     cacheWritePrice1h: 0.20,
     batchDiscount: 50,

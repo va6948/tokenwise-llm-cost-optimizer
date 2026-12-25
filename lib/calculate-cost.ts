@@ -12,9 +12,17 @@ type CostPricing = {
   outputPrice: number;
   cachedInputPrice?: number;
   cacheWritePrice?: number;
+  cacheWritePrice5m?: number;
+  cacheWritePrice1h?: number;
   batchDiscount?: number;
   batchSupported?: boolean;
   batchAndCacheStack?: boolean;
+  longContextThreshold?: number;
+  longContextInputPrice?: number;
+  longContextOutputPrice?: number;
+  longContextCachedInputPrice?: number;
+  longContextCacheWritePrice5m?: number;
+  longContextCacheWritePrice1h?: number;
 };
 export function calculateCost(
   workload: CostWorkload,
@@ -44,11 +52,23 @@ export function calculateCost(
     Math.max(0, Number(workload.batch ?? 0) / 100)
   );
 
-  const inputCost =
-    (requests * inputTokens * pricing.inputPrice) / 1_000_000;
+  const useLongContextPricing =
+  pricing.longContextThreshold !== undefined &&
+  inputTokens > pricing.longContextThreshold;
 
-  const outputCost =
-    (requests * outputTokens * pricing.outputPrice) / 1_000_000;
+const effectiveInputPrice = useLongContextPricing
+  ? pricing.longContextInputPrice ?? pricing.inputPrice
+  : pricing.inputPrice;
+
+const effectiveOutputPrice = useLongContextPricing
+  ? pricing.longContextOutputPrice ?? pricing.outputPrice
+  : pricing.outputPrice;
+
+const inputCost =
+  (requests * inputTokens * effectiveInputPrice) / 1_000_000;
+
+const outputCost =
+  (requests * outputTokens * effectiveOutputPrice) / 1_000_000;
 
   const currentCost = inputCost + outputCost;
 
@@ -59,8 +79,14 @@ export function calculateCost(
     cacheWriteShare *
     Math.max(
       0,
-      (pricing.cacheWritePrice ?? pricing.inputPrice) -
-        pricing.inputPrice
+      (useLongContextPricing
+  ? pricing.longContextCacheWritePrice5m ??
+    pricing.cacheWritePrice5m ??
+    pricing.cacheWritePrice ??
+    effectiveInputPrice
+  : pricing.cacheWritePrice5m ??
+    pricing.cacheWritePrice ??
+    effectiveInputPrice) - effectiveInputPrice
     )) /
   1_000_000;
 
@@ -70,16 +96,20 @@ const batchDiscount = batchSupported
   ? Math.min(1, Math.max(0, (pricing.batchDiscount ?? 0) / 100))
   : 0;
 
+const effectiveCachedInputPrice = useLongContextPricing
+  ? pricing.longContextCachedInputPrice ??
+    pricing.cachedInputPrice ??
+    effectiveInputPrice
+  : pricing.cachedInputPrice ?? effectiveInputPrice;
+
 const cacheDiscount =
-  pricing.inputPrice > 0
+  effectiveInputPrice > 0
     ? Math.max(
         0,
-        (pricing.inputPrice -
-          (pricing.cachedInputPrice ?? pricing.inputPrice)) /
-          pricing.inputPrice
+        (effectiveInputPrice - effectiveCachedInputPrice) /
+          effectiveInputPrice
       )
     : 0;
-
 const canStack = pricing.batchAndCacheStack === true;
 
 const eligibleInputCost =

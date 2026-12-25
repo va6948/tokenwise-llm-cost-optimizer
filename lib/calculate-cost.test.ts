@@ -20,6 +20,7 @@ describe("calculateCost", () => {
     const result = calculateCost(workload, pricing);
     expect(result.currentCost).toBe(280);
     expect(result.optimizedCost).toBe(280);
+    
   });
 
   it("calculates batch savings", () => {
@@ -97,5 +98,24 @@ it("applies combined batch and caching savings when stacking is supported", () =
   expect(result.batchSavings).toBeCloseTo(0.0125);
   expect(result.cachingSavings).toBeCloseTo(0.225);
   expect(result.optimizedCost).toBeCloseTo(0.0125);
+});
+it("applies higher pricing when input exceeds the long-context threshold", () => {
+  const result = calculateCost(
+    {
+      requests: 10,
+      inputTokens: 150000,
+      outputTokens: 1000,
+    },
+    {
+      inputPrice: 0.1,
+      outputPrice: 0.5,
+      longContextThreshold: 100000,
+      longContextInputPrice: 0.5,
+      longContextOutputPrice: 2.5,
+    }
+  );
+
+  expect(result.currentCost).toBeCloseTo(0.775);
+  expect(result.optimizedCost).toBeCloseTo(0.775);
 });
 });
