@@ -176,6 +176,7 @@ const parsedResult = JSON.parse(
     setResult(null);
   }
 
+
 async function processDescription() {
   if (!description.trim()) {
     alert("Please describe your AI workload.");
@@ -199,11 +200,29 @@ async function processDescription() {
       throw new Error(data.error || "Unable to process description.");
     }
 
+    const providerMatch = description.match(
+      /\b(OpenAI|Anthropic|Google Gemini|Mistral|DeepSeek|Groq)\b/i
+    );
+
+    const detectedProvider = providerMatch
+      ? providerMatch[0].toLowerCase()
+      : "";
+
+    const provider =
+      detectedProvider === "openai" ? "OpenAI" :
+      detectedProvider === "anthropic" ? "Anthropic" :
+      detectedProvider === "google gemini" ? "Google Gemini" :
+      detectedProvider === "mistral" ? "Mistral" :
+      detectedProvider === "deepseek" ? "DeepSeek" :
+      detectedProvider === "groq" ? "Groq" :
+      "";
+
     setWorkloads((previous) =>
       previous.map((item, index) =>
         index === 0
           ? {
               ...item,
+              ...(provider ? { provider } : {}),
               requests: String(data.workload.requests),
               inputTokens: String(data.workload.inputTokens),
               outputTokens: String(data.workload.outputTokens),
@@ -224,8 +243,6 @@ async function processDescription() {
     setIntakeLoading(false);
   }
 }
-
-
   // Remove workload
   function removeWorkload(id: number) {
     if (workloads.length === 1) return;
