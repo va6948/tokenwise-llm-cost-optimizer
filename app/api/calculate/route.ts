@@ -1,6 +1,7 @@
 import { calculateCost } from "@/lib/calculate-cost";
 import { NextResponse } from "next/server";
 import { modelPricing } from "../../data/pricing";
+import { checkRateLimit } from "@/lib/rate-limit";
 
 type WorkloadInput = {
   provider: string;
@@ -16,9 +17,21 @@ type WorkloadInput = {
   task?: string;
 };
 
-
-
 export async function POST(request: Request) {
+      const forwardedFor = request.headers.get("x-forwarded-for");
+  const identifier =
+    request.headers.get("x-real-ip") ||
+    forwardedFor?.split(",")[0]?.trim() ||
+    "anonymous";
+
+  const rateLimit = await checkRateLimit(identifier);
+
+  if (!rateLimit.success) {
+    return NextResponse.json(
+      { error: "Too many requests. Please try again in one minute." },
+      { status: 429 }
+    );
+  }
   try {
     const body = await request.json();
     const workloads = body.workloads;
