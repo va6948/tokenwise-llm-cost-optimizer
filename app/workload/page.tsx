@@ -222,7 +222,12 @@ async function processDescription() {
         index === 0
           ? {
               ...item,
-              ...(provider ? { provider } : {}),
+              ...(provider
+  ? {
+      provider,
+      model: "",
+    }
+  : {}),
               requests: String(data.workload.requests),
               inputTokens: String(data.workload.inputTokens),
               outputTokens: String(data.workload.outputTokens),
