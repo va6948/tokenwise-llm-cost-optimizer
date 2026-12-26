@@ -52,7 +52,7 @@ git clone https://github.com/va6948/tokenwise-llm-cost-optimizer.git
 Move into the project directory:
 
 ```bash
-cd llm-cost-optimizer
+cd tokenwise-llm-cost-optimizer
 ```
 
 Install dependencies:
@@ -116,7 +116,7 @@ The cost engine uses configured model pricing data and applies separate optimiza
 
 - Upstash Redis supports API rate limiting.
 - An application-level daily budget guard tracks estimated Groq API usage.
-- Input validation and request-size checks help protect API endpoints.
+- Input validation and Content-Length checks help protect API endpoints.
 
 **Note:** The daily Groq budget guard is an application-level estimate, not a guaranteed provider-side spending cap.
 
