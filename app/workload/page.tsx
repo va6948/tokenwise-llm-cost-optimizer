@@ -92,7 +92,8 @@ export default function WorkloadPage() {
   const [calculating, setCalculating] = useState(false);
   const [result, setResult] = useState<CalculationResult | null>(null);
   const [description, setDescription] = useState("");
-const [intakeLoading, setIntakeLoading] = useState(false);
+  const [shareUrl, setShareUrl] = useState("");
+  const [intakeLoading, setIntakeLoading] = useState(false);
 
   // Restore saved data
   
@@ -100,6 +101,36 @@ const [intakeLoading, setIntakeLoading] = useState(false);
   useEffect(() => {
     const restoreWorkloads = () => {
       try {
+        const params = new URLSearchParams(window.location.search);
+const sharedResult = params.get("result");
+
+if (sharedResult) {
+  try {
+    const normalizedResult = sharedResult
+  .replace(/-/g, "+")
+  .replace(/_/g, "/");
+
+const paddedResult = normalizedResult.padEnd(
+  Math.ceil(normalizedResult.length / 4) * 4,
+  "="
+);
+
+const parsedResult = JSON.parse(
+  decodeURIComponent(atob(paddedResult))
+);
+
+    if (
+      parsedResult &&
+      typeof parsedResult.currentMonthlyCost === "number" &&
+      Array.isArray(parsedResult.results)
+    ) {
+      setResult(parsedResult as CalculationResult);
+      setShareUrl(window.location.href);
+    }
+  } catch {
+    console.error("Could not restore shared results");
+  }
+}
         const stored = localStorage.getItem("tokenwise-workloads");
 
         if (stored) {
@@ -334,6 +365,17 @@ async function processDescription() {
     }
 
     setResult(data);
+
+const encodedResult = btoa(
+  encodeURIComponent(JSON.stringify(data))
+)
+  .replace(/\+/g, "-")
+  .replace(/\//g, "_")
+  .replace(/=+$/, "");
+const newShareUrl =
+  `${window.location.origin}/workload?result=${encodedResult}`;
+
+setShareUrl(newShareUrl);
   } catch (error) {
     alert(
       error instanceof Error
@@ -656,6 +698,21 @@ async function processDescription() {
         >
           {calculating ? "Calculating..." : "Calculate My Costs →"}
         </button>
+        {result && (
+  <button
+    onClick={async () => {
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        alert("Shareable link copied successfully!");
+      } catch {
+        alert("Could not copy the link. Please copy it manually.");
+      }
+    }}
+    className="w-full mt-4 rounded-xl bg-blue-600 py-4 font-bold text-lg hover:bg-blue-500 transition"
+  >
+    🔗 Copy Shareable Result Link
+  </button>
+)}
 
         {/* Results */}
         {result && (
@@ -831,13 +888,35 @@ async function processDescription() {
   </p>
 
 </div>
-<div className="mt-6 flex justify-end">
+<div className="mt-6 flex flex-col gap-4">
   <button
     onClick={downloadCSV}
     className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold transition"
   >
     📥 Download CSV Report
   </button>
+  <button
+  onClick={async () => {
+    try {
+      const encodedResult = btoa(
+        encodeURIComponent(JSON.stringify(result))
+      )
+        .replace(/\+/g, "-")
+        .replace(/\//g, "_")
+        .replace(/=+$/, "");
+
+      const url = `${window.location.origin}/workload?result=${encodedResult}`;
+      setShareUrl(url);
+      await navigator.clipboard.writeText(url);
+      alert("Shareable link copied successfully!");
+    } catch {
+      alert("Could not copy the link. Please try again.");
+    }
+  }}
+  className="w-full mt-4 rounded-xl bg-blue-600 py-4 font-bold text-lg hover:bg-blue-500 transition"
+>
+  🔗 Copy Shareable Result Link
+</button>
 </div>
        
 <h3 className="text-xl font-semibold mt-8 mb-4">
