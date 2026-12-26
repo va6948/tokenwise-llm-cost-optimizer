@@ -18,6 +18,14 @@ type WorkloadInput = {
 };
 
 export async function POST(request: Request) {
+      const contentLength = Number(request.headers.get("content-length") || 0);
+
+  if (contentLength > 100_000) {
+    return NextResponse.json(
+      { error: "Request too large. Maximum size is 100 KB." },
+      { status: 413 }
+    );
+  }
       const forwardedFor = request.headers.get("x-forwarded-for");
   const identifier =
     request.headers.get("x-real-ip") ||
@@ -68,22 +76,27 @@ let batchSavingsTotal = 0;
       const cacheShare = Number(workload.repeatedPrefixShare ?? 0);
       const batchShare = Number(workload.batch ?? 0);
 
-      if (
-        !Number.isFinite(requests) ||
-        !Number.isFinite(inputTokens) ||
-        !Number.isFinite(outputTokens) ||
-        !Number.isFinite(cacheShare) ||
-        !Number.isFinite(batchShare) ||
-        requests <= 0 ||
-        inputTokens < 0 ||
-        outputTokens < 0 ||
-        cacheShare < 0 ||
-        cacheShare > 100 ||
-        batchShare < 0 ||
-        batchShare > 100
-      ) {
-        throw new Error("Please enter valid workload numbers.");
-      }
+      
+if (
+  !Number.isFinite(requests) ||
+  !Number.isFinite(inputTokens) ||
+  !Number.isFinite(outputTokens) ||
+  !Number.isFinite(cacheShare) ||
+  !Number.isFinite(batchShare) ||
+  requests <= 0 ||
+  requests > 100_000_000 ||
+  inputTokens < 0 ||
+  inputTokens > 2_000_000 ||
+  outputTokens < 0 ||
+  outputTokens > 2_000_000 ||
+  cacheShare < 0 ||
+  cacheShare > 100 ||
+  batchShare < 0 ||
+  batchShare > 100
+) {
+  throw new Error("Please enter valid workload numbers.");
+}
+
 
       const pricing = modelPricing.find(
         (item) =>
